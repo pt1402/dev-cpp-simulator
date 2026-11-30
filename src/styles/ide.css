@@ -1,0 +1,695 @@
+/* ==========================================================================
+   Bloodshed Dev-C++ 4.9.9.2 IDE Shell Layout & Chrome Styles
+   ========================================================================== */
+
+.ide-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--win32-face);
+  border-top: 1px solid var(--win32-light);
+  border-left: 1px solid var(--win32-light);
+  border-right: 1px solid var(--win32-dark-shadow);
+  border-bottom: 1px solid var(--win32-dark-shadow);
+  padding: 2px;
+  overflow: hidden;
+}
+
+/* ---------------- Title Bar ---------------- */
+
+.ide-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 21px;
+  padding: 0 0 0 4px;
+  background: linear-gradient(90deg, #0A246A 0%, #A6CAF0 100%);
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.ide-titlebar-left {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ide-titlebar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ide-titlebar-text {
+  font-weight: bold;
+  font-size: 11px;
+  line-height: 15px;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ide-titlebar-controls {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.ide-caption-btn {
+  width: 32px;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: #111111;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  outline: none;
+  transition: background-color 80ms ease, color 80ms ease;
+}
+
+.ide-caption-btn:hover {
+  background-color: rgba(255, 255, 255, 0.35);
+  color: #000000;
+}
+
+.ide-caption-btn:active {
+  background-color: rgba(0, 0, 0, 0.14);
+}
+
+.ide-caption-btn-close:hover {
+  background-color: #E81123;
+  color: #FFFFFF;
+}
+
+.ide-caption-btn-close:active {
+  background-color: #C50F1F;
+  color: #FFFFFF;
+}
+
+.ide-winbtn {
+  width: 16px;
+  height: 14px;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------------- Menu Bar ---------------- */
+
+.ide-menubar {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  padding: 1px 2px;
+  background-color: var(--win32-face);
+  border-bottom: 1px solid var(--win32-shadow);
+  box-shadow: 0 1px 0 var(--win32-light);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 100;
+}
+
+.ide-menu-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.ide-menu-trigger {
+  height: 18px;
+  padding: 0 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  font-family: 'Tahoma', 'MS Sans Serif', sans-serif;
+  font-size: 11px;
+  color: var(--win32-text);
+  cursor: default;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ide-menu-trigger:hover {
+  border-top: 1px solid var(--win32-light);
+  border-left: 1px solid var(--win32-light);
+  border-right: 1px solid var(--win32-shadow);
+  border-bottom: 1px solid var(--win32-shadow);
+}
+
+.ide-menu-trigger.is-open {
+  border-top: 1px solid var(--win32-shadow);
+  border-left: 1px solid var(--win32-shadow);
+  border-right: 1px solid var(--win32-light);
+  border-bottom: 1px solid var(--win32-light);
+  padding: 1px 5px 0 7px;
+}
+
+.ide-menu-dropdown,
+.ide-menu-submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  max-width: 380px;
+  padding: 2px;
+  background-color: var(--win32-face);
+  z-index: 200;
+}
+
+.ide-menu-submenu {
+  top: -2px;
+  left: calc(100% - 2px);
+  min-width: 285px;
+}
+
+.ide-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 16px 0 2px;
+  color: var(--win32-text);
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.ide-menu-item:hover:not(.is-disabled),
+.ide-menu-item.is-hovered:not(.is-disabled) {
+  background-color: var(--win32-menu-hover);
+  color: var(--win32-menu-hover-text);
+}
+
+.ide-menu-item.is-disabled {
+  color: var(--win32-text-disabled);
+  text-shadow: 1px 1px 0 var(--win32-light);
+}
+
+.ide-menu-gutter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  flex-shrink: 0;
+  font-size: 10px;
+}
+
+.ide-menu-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ide-menu-shortcut {
+  margin-left: 18px;
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.ide-menu-arrow {
+  position: absolute;
+  right: 5px;
+  font-size: 8px;
+}
+
+.ide-menu-separator {
+  height: 2px;
+  margin: 3px 2px;
+  border-top: 1px solid var(--win32-shadow);
+  border-bottom: 1px solid var(--win32-light);
+}
+
+/* ---------------- Toolbars ---------------- */
+
+.ide-toolbars-wrap {
+  background-color: var(--win32-face);
+  border-bottom: 1px solid var(--win32-shadow);
+  flex-shrink: 0;
+}
+
+.ide-toolbar-row {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding: 2px 4px 2px 2px;
+  gap: 1px;
+  overflow: hidden;
+}
+
+.ide-toolbtn-labeled {
+  padding: 0 4px;
+}
+
+.ide-scope-row {
+  height: 25px;
+  gap: 6px;
+}
+
+.ide-scope-class {
+  width: 185px;
+}
+
+.ide-scope-fn {
+  width: 310px;
+}
+
+/* ---------------- Main Workspace Split Panes ---------------- */
+
+.ide-workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  padding: 2px 0 0 0;
+  background-color: var(--win32-face);
+}
+
+/* Left Sidebar */
+
+.ide-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-width: 120px;
+  max-width: 450px;
+  flex-shrink: 0;
+  background-color: var(--win32-face);
+}
+
+.ide-tab-strip {
+  display: flex;
+  align-items: flex-end;
+  padding: 2px 2px 0 2px;
+  gap: 0;
+  flex-shrink: 0;
+}
+
+.ide-sidebar-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 4px;
+  background-color: #FFFFFF;
+}
+
+.ide-sidebar-empty {
+  padding: 8px 6px;
+  color: var(--win32-shadow);
+  font-size: 11px;
+  line-height: 15px;
+}
+
+/* Classic Win32 Dotted Tree View */
+
+.win32-tree {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--win32-text);
+}
+
+.win32-tree-row {
+  display: flex;
+  align-items: center;
+  height: 18px;
+  position: relative;
+}
+
+.win32-tree-pm {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  margin-right: 4px;
+  background-color: #FFFFFF;
+  border: 1px solid #808080;
+  color: #000000;
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  line-height: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: default;
+  position: relative;
+  z-index: 2;
+}
+
+.win32-tree-children {
+  margin-left: 4px;
+  padding-left: 14px;
+  border-left: 1px dotted #808080;
+}
+
+.win32-tree-children-last {
+  border-left: 1px dotted #808080;
+}
+
+.win32-tree-branch::before,
+.win32-tree-leaf::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  top: 9px;
+  width: 14px;
+  height: 0;
+  border-top: 1px dotted #808080;
+}
+
+.win32-tree-leaf-spacer {
+  width: 2px;
+  flex-shrink: 0;
+}
+
+.win32-tree-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 4px;
+  cursor: default;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.win32-tree-node.is-selected {
+  background-color: var(--win32-navy);
+  color: #FFFFFF;
+  outline: 1px dotted #FFFF00;
+}
+
+.win32-tree-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Splitters */
+
+.ide-splitter-v {
+  width: 4px;
+  cursor: col-resize;
+  background-color: var(--win32-face);
+  flex-shrink: 0;
+}
+
+.ide-splitter-h {
+  height: 4px;
+  cursor: row-resize;
+  background-color: var(--win32-face);
+  flex-shrink: 0;
+}
+
+.ide-splitter-v:hover,
+.ide-splitter-h:hover {
+  background-color: #C4C0B8;
+}
+
+/* Right Column: Document Pane + Bottom Output Panel */
+
+.ide-main-col {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ide-editor-pane {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--win32-face);
+}
+
+.ide-doc-tabs {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 22px;
+  padding: 0 2px;
+  background-color: var(--win32-face);
+  flex-shrink: 0;
+}
+
+.ide-doc-tabs-left {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+}
+
+.ide-doc-tab {
+  padding-right: 5px;
+}
+
+.ide-doc-tab-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  margin-left: 6px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  font-size: 10px;
+  line-height: 10px;
+  color: #404040;
+  cursor: default;
+}
+
+.ide-doc-tab-close:hover {
+  background-color: #ECE9D8;
+  border-top: 1px solid var(--win32-light);
+  border-left: 1px solid var(--win32-light);
+  border-right: 1px solid var(--win32-shadow);
+  border-bottom: 1px solid var(--win32-shadow);
+  color: #000000;
+}
+
+.ide-editor-container {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ide-codemirror-host {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ide-codemirror-host.is-overwrite .cm-cursor {
+  border-left-width: 7px !important;
+  opacity: 0.65;
+}
+
+/* ---------------- Bottom Output Panel ---------------- */
+
+.ide-bottom-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 64px;
+  max-height: 420px;
+  flex-shrink: 0;
+  background-color: var(--win32-face);
+}
+
+.ide-bottom-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background-color: #FFFFFF;
+}
+
+.ide-compiler-table {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  font-size: 11px;
+}
+
+.ide-compiler-header {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: var(--win32-face);
+}
+
+.ide-compiler-header > div {
+  padding: 2px 6px;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.ide-compiler-rows {
+  flex: 1;
+}
+
+.ide-compiler-row {
+  display: flex;
+  border-bottom: 1px solid #F0F0F0;
+}
+
+.ide-compiler-row > div {
+  padding: 2px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ide-col-line {
+  width: 55px;
+  flex-shrink: 0;
+}
+
+.ide-col-file {
+  width: 185px;
+  flex-shrink: 0;
+}
+
+.ide-col-msg {
+  flex: 1;
+  min-width: 0;
+}
+
+.ide-compile-log {
+  margin: 0;
+  padding: 4px 6px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  line-height: 15px;
+  color: #000000;
+  white-space: pre-wrap;
+}
+
+.ide-bottom-plain {
+  padding: 6px 8px;
+  font-size: 11px;
+  color: #404040;
+}
+
+.ide-bottom-tabs {
+  display: flex;
+  align-items: flex-start;
+  padding: 0 2px 2px 2px;
+  gap: 0;
+  flex-shrink: 0;
+  background-color: var(--win32-face);
+}
+
+/* ---------------- Status Bar ---------------- */
+
+.ide-statusbar {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 20px;
+  padding-top: 2px;
+  background-color: var(--win32-face);
+  flex-shrink: 0;
+}
+
+.ide-status-panel {
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--win32-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ide-status-msg {
+  flex: 1;
+  min-width: 0;
+}
+
+.ide-status-pos {
+  width: 118px;
+  flex-shrink: 0;
+}
+
+.ide-status-ins {
+  width: 72px;
+  flex-shrink: 0;
+  justify-content: center;
+  cursor: default;
+}
+
+.ide-status-lines {
+  width: 128px;
+  flex-shrink: 0;
+  justify-content: space-between;
+  padding-right: 1px;
+}
+
+.ide-status-grip {
+  display: inline-flex;
+  align-items: flex-end;
+  margin-left: 4px;
+}
+
+/* ---------------- Classic Win32 Modal Dialogs ---------------- */
+
+.win32-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+}
+
+.win32-dialog {
+  width: 340px;
+  padding: 2px;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.win32-dialog-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.win32-dialog-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.win32-dialog-input {
+  width: 100%;
+  height: 21px;
+  padding: 2px 4px;
+  font-family: 'Tahoma', 'MS Sans Serif', sans-serif;
+  font-size: 11px;
+  border-top: 1px solid var(--win32-shadow);
+  border-left: 1px solid var(--win32-shadow);
+  border-right: 1px solid var(--win32-light);
+  border-bottom: 1px solid var(--win32-light);
+  box-shadow: inset 1px 1px 0 var(--win32-dark-shadow);
+  outline: none;
+}
+
+.win32-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
