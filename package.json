@@ -7,23 +7,25 @@
     "dev": "vite",
     "parse": "node scripts/parse-practicals.mjs",
     "build": "node scripts/parse-practicals.mjs && node ./node_modules/typescript/bin/tsc -b && node ./node_modules/vite/bin/vite.js build",
+    "build:portable": "node scripts/parse-practicals.mjs && node ./node_modules/vite/bin/vite.js build --config vite.portable.config.ts && node -e \"require('fs').copyFileSync('dist-portable/index.html', 'DevCppSimulator.html')\"",
     "preview": "vite preview"
   },
   "dependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "codemirror": "^6.0.1",
+    "@codemirror/commands": "^6.8.0",
     "@codemirror/lang-cpp": "^6.0.2",
     "@codemirror/language": "^6.10.8",
-    "@codemirror/commands": "^6.8.0",
+    "@codemirror/state": "^6.5.2",
     "@codemirror/view": "^6.36.2",
-    "@codemirror/state": "^6.5.2"
+    "codemirror": "^6.0.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "@vitejs/plugin-react": "^4.3.4",
     "typescript": "~5.7.2",
-    "vite": "^6.2.0"
+    "vite": "^6.2.0",
+    "vite-plugin-singlefile": "^2.3.4"
   }
 }
