@@ -9,12 +9,38 @@ import { CodeEditor, CodeEditorHandle } from './components/CodeEditor';
 import { BottomPanel, BottomTab, CompilerMessageRow } from './components/BottomPanel';
 import { StatusBar } from './components/StatusBar';
 import { DevCppLogoIcon, IconCppFile } from './components/DevCppIcons';
+import { CustomCodeModal } from './components/CustomCodeModal';
 
 const FIXED_FILENAME = 'main.cpp';
+const CUSTOM_CODE_STORAGE_KEY = 'devcpp_custom_code';
+
+function loadSavedCustomCode(): string {
+  try {
+    return localStorage.getItem(CUSTOM_CODE_STORAGE_KEY) ?? '';
+  } catch {
+    return '';
+  }
+}
+
+function createCustomPracticalEntry(source: string): PracticalEntry {
+  return {
+    id: 'custom',
+    group: 'practicals',
+    practicalNumber: null,
+    subPart: null,
+    title: 'Custom Code',
+    shortTitle: 'Custom Code',
+    filename: FIXED_FILENAME,
+    code: source,
+  };
+}
 
 export const App: React.FC = () => {
   const [lastSelectedPractical, setLastSelectedPractical] =
     useState<PracticalEntry | null>(null);
+  const [lastHardcodedPractical, setLastHardcodedPractical] =
+    useState<PracticalEntry | null>(null);
+  const [customCode, setCustomCode] = useState<string>(() => loadSavedCustomCode());
   const [code, setCode] = useState<string>('');
   const [savedCode, setSavedCode] = useState<string>('');
   const [isMaximized, setIsMaximized] = useState<boolean>(true);
@@ -54,6 +80,7 @@ export const App: React.FC = () => {
   // Classic Win32 dialogs
   const [showAboutModal, setShowAboutModal] = useState<boolean>(false);
   const [showGotoModal, setShowGotoModal] = useState<boolean>(false);
+  const [showCustomModal, setShowCustomModal] = useState<boolean>(false);
   const [gotoInput, setGotoInput] = useState<string>('1');
 
   const editorRef = useRef<CodeEditorHandle | null>(null);
@@ -111,13 +138,44 @@ export const App: React.FC = () => {
     };
   }, [showStatusBar]);
 
+  const persistCustomCode = useCallback((source: string) => {
+    setCustomCode(source);
+    try {
+      localStorage.setItem(CUSTOM_CODE_STORAGE_KEY, source);
+    } catch {
+      // Ignore storage quota / privacy mode errors
+    }
+  }, []);
+
   const pullPracticalCode = useCallback((entry: PracticalEntry) => {
     setLastSelectedPractical(entry);
+    if (entry.id !== 'custom') {
+      setLastHardcodedPractical(entry);
+    }
     editorRef.current?.replaceCodeUndoable(entry.code);
     setSelectedScopeClass('(globals)');
     setSelectedFunctionLine('');
     setStatusMessage('Ready');
   }, []);
+
+  const handleSaveAndSelectCustom = useCallback(
+    (source: string) => {
+      persistCustomCode(source);
+      setLastSelectedPractical(createCustomPracticalEntry(source));
+      setShowCustomModal(false);
+      editorRef.current?.focus();
+    },
+    [persistCustomCode]
+  );
+
+  const handlePullCustomIntoEditor = useCallback(
+    (source: string) => {
+      persistCustomCode(source);
+      pullPracticalCode(createCustomPracticalEntry(source));
+      setShowCustomModal(false);
+    },
+    [persistCustomCode, pullPracticalCode]
+  );
 
   const handleToggleTraceMode = useCallback(() => {
     const next = !traceMode;
@@ -152,10 +210,12 @@ export const App: React.FC = () => {
     pullPracticalCode(lastSelectedPractical);
   }, [lastSelectedPractical, pullPracticalCode]);
 
-  // Global Ctrl+K and Alt+T shortcut listener when focus is outside CodeMirror
+  // Global Ctrl+K, Alt+T, and Ctrl+RightArrow shortcut listener when focus is outside CodeMirror
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.defaultPrevented) return;
+      if (e.defaultPrevented || showCustomModal || showAboutModal || showGotoModal) {
+        return;
+      }
       if (
         e.ctrlKey &&
         !e.metaKey &&
@@ -194,7 +254,15 @@ export const App: React.FC = () => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handleRepullPractical, handleToggleTraceMode, lastSelectedPractical, traceMode]);
+  }, [
+    handleRepullPractical,
+    handleToggleTraceMode,
+    lastSelectedPractical,
+    showAboutModal,
+    showCustomModal,
+    showGotoModal,
+    traceMode,
+  ]);
 
   const handleCursorChange = useCallback(
     (nextLine: number, nextCol: number, nextLines: number) => {
@@ -227,6 +295,9 @@ export const App: React.FC = () => {
           break;
         case 'help:trace-mode':
           handleToggleTraceMode();
+          break;
+        case 'help:custom-code':
+          setShowCustomModal(true);
           break;
         case 'file:save':
         case 'file:save-all':
@@ -451,6 +522,19 @@ export const App: React.FC = () => {
           overwriteMode={overwriteMode}
           lineCount={lineCount}
           onToggleOverwrite={() => setOverwriteMode((v) => !v)}
+        />
+      )}
+
+      {/* Classic Win32 Custom Code Modal */}
+      {showCustomModal && (
+        <CustomCodeModal
+          initialDraft={customCode}
+          currentEditorCode={code}
+          lastHardcodedPracticalCode={lastHardcodedPractical?.code ?? null}
+          lastHardcodedPracticalTitle={lastHardcodedPractical?.title ?? null}
+          onSaveAndSelect={handleSaveAndSelectCustom}
+          onPullIntoEditor={handlePullCustomIntoEditor}
+          onCancel={() => setShowCustomModal(false)}
         />
       )}
 

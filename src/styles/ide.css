@@ -693,3 +693,57 @@
   justify-content: flex-end;
   gap: 6px;
 }
+
+.win32-dialog-custom {
+  width: 540px;
+  max-width: calc(100vw - 24px);
+}
+
+.win32-dialog-custom-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.win32-dialog-custom-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.win32-dialog-textarea {
+  width: 100%;
+  height: 260px;
+  resize: vertical;
+  padding: 4px 6px;
+  background-color: #FFFFFF;
+  color: #000000;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  line-height: 17px;
+  tab-size: 4;
+  border: none;
+  outline: none;
+  white-space: pre;
+  overflow: auto;
+  user-select: text;
+}
+
+.win32-dialog-textarea-wrap {
+  padding: 1px;
+  background-color: #FFFFFF;
+}
+
+.win32-dialog-hint {
+  color: #404040;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.win32-btn:disabled {
+  color: var(--win32-text-disabled);
+  text-shadow: 1px 1px 0 var(--win32-light);
+}
+

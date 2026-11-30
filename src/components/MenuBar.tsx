@@ -86,6 +86,12 @@ export const MenuBar: React.FC<MenuBarProps> = ({
     },
     { separator: true, label: '' },
     {
+      id: 'help:custom-code',
+      label: 'Custom Code...',
+      checked: activePracticalId === 'custom',
+    },
+    { separator: true, label: '' },
+    {
       label: 'Lab Manual Practicals (Zero-STL)',
       disabled: true,
     },
